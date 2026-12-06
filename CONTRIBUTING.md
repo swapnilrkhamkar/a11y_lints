@@ -3,11 +3,14 @@
 ## Development
 
 ```sh
-dart pub get
+dart pub get --no-example
 dart test
 dart analyze --fatal-infos lib test
 dart format lib test
 ```
+
+`--no-example` skips the Flutter app in `example/`, so the Dart SDK is enough.
+With Flutter installed, plain `dart pub get` works too.
 
 To try a change in an app, point the app's `analysis_options.yaml` at your
 checkout and restart the analysis server:
@@ -40,7 +43,9 @@ in plugin code.
 1. Write the rule in `lib/src/rules/<name>.dart`, extending `A11yRule`, with a
    `static const LintCode code` (`DiagnosticSeverity.WARNING` if it will be on
    by default). The problem message ends with a period; the correction message
-   starts with "Try".
+   starts with "Try". A rule with more than one message extends
+   `A11yMultiRule` instead, with one code per message: all of them share the
+   rule's name and each has its own `uniqueName`.
 2. Add quick fixes in `lib/src/fixes/`, extending `A11yFix`, with a fix kind id
    starting with `a11y_lints.fix.`.
 3. Add a `RuleEntry` to `lib/src/catalog.dart`. Turn a rule on by default only

@@ -16,6 +16,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The example is a Flutter app and CI installs only Dart, so the pub commands
+# skip it with --no-example.
 jobs:
   analyze:
     name: Format, analyze and validate
@@ -28,7 +30,7 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: stable
-      - run: dart pub get
+      - run: dart pub get --no-example
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: dart analyze --fatal-infos lib test
       - run: dart pub publish --dry-run
@@ -55,7 +57,7 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: ${{ matrix.sdk }}
-      - run: dart pub get
+      - run: dart pub get --no-example
       - run: dart test --reporter=expanded
 
   minimum-versions:
@@ -69,6 +71,6 @@ jobs:
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: stable
-      - run: dart pub downgrade
+      - run: dart pub downgrade --no-example
       - run: dart analyze --fatal-infos lib test
       - run: dart test --reporter=expanded
