@@ -1,0 +1,27 @@
+# Publishes to pub.dev when a version tag such as v0.2.0 is pushed.
+#
+# One-time setup:
+#  1. On pub.dev, open the package's Admin tab and enable publishing from
+#     GitHub Actions for this repository, with the tag pattern v{{version}},
+#     and require the `pub.dev` environment.
+#  2. On GitHub, create an environment named `pub.dev` (Settings >
+#     Environments) with required reviewers, and protect `v*` tags.
+#
+# Publishing uses a short-lived OIDC token; no pub.dev secret is stored.
+name: Publish to pub.dev
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+permissions: {}
+
+jobs:
+  publish:
+    permissions:
+      id-token: write # Required to mint the OIDC token that pub.dev verifies.
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+    with:
+      environment: pub.dev
+      use-flutter: false

@@ -1,0 +1,14 @@
+# Uses the plugin from this checkout. In your app, use a version instead:
+#
+# plugins:
+#   a11y_lints: ^0.1.0
+plugins:
+  a11y_lints:
+    path: ../
+    diagnostics:
+      # Opt-in rules.
+      hint_text_without_label: true
+      locked_orientation: true
+      small_tap_target: true
+      shrink_wrapped_tap_target: true
+      redundant_semantic_role: true

@@ -1,0 +1,33 @@
+name: a11y_lints
+description: >-
+  Accessibility (WCAG) lint rules and quick fixes for Flutter, built on Dart's
+  official analyzer plugin system.
+version: 0.1.0
+repository: https://github.com/swapnilrkhamkar/a11y_lints
+issue_tracker: https://github.com/swapnilrkhamkar/a11y_lints/issues
+documentation: https://github.com/swapnilrkhamkar/a11y_lints/tree/main/doc/rules
+
+topics:
+  - accessibility
+  - a11y
+  - lints
+  - analyzer
+  - flutter
+
+environment:
+  sdk: ^3.13.0
+
+# Supply-chain policy: runtime dependencies are limited to packages published
+# by the Dart team (tools.dart.dev). test/security_test.dart enforces this.
+#
+# The analyzer packages move in lockstep, so each range starts at the release
+# this plugin was verified against and stops before the next breaking release.
+dependencies:
+  analysis_server_plugin: '>=0.3.26 <0.4.0'
+  analyzer: '>=14.7.0 <15.0.0'
+  analyzer_plugin: '>=0.14.20 <0.15.0'
+
+dev_dependencies:
+  analyzer_testing: '>=0.4.5 <0.5.0'
+  test: ^1.26.1
+  test_reflective_loader: ^0.6.0

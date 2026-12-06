@@ -1,0 +1,17 @@
+# Dart and pub.
+.dart_tool/
+build/
+# Library packages don't commit their lockfile.
+pubspec.lock
+
+# The example app.
+example/.dart_tool/
+example/build/
+example/.flutter-plugins-dependencies
+example/pubspec.lock
+
+# Coverage and editors.
+coverage/
+.idea/
+*.iml
+.vscode/

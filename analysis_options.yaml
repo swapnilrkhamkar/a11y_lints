@@ -1,0 +1,47 @@
+# Static analysis for the plugin's own source. Kept strict on purpose: a lint
+# plugin runs inside every user's analysis server, so its code must be held to
+# a higher bar than application code.
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    # A dropped future in a plugin silently loses diagnostics or fixes.
+    unawaited_futures: error
+    discarded_futures: error
+  exclude:
+    # The example is a Flutter app with its own analysis context.
+    - example/**
+
+linter:
+  rules:
+    - always_declare_return_types
+    - always_use_package_imports
+    - annotate_overrides
+    - avoid_catches_without_on_clauses
+    - avoid_dynamic_calls
+    - avoid_print
+    - avoid_redundant_argument_values
+    - avoid_relative_lib_imports
+    - cancel_subscriptions
+    - depend_on_referenced_packages
+    - directives_ordering
+    - discarded_futures
+    - implementation_imports
+    - library_private_types_in_public_api
+    - no_leading_underscores_for_local_identifiers
+    - only_throw_errors
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_fields
+    - prefer_single_quotes
+    - secure_pubspec_urls
+    - sort_pub_dependencies
+    - type_annotate_public_apis
+    - unawaited_futures
+    - unnecessary_lambdas
+    - unnecessary_library_name
+    - unnecessary_null_checks
+    - unnecessary_statements
+    - use_super_parameters

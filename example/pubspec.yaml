@@ -1,0 +1,11 @@
+name: a11y_lints_example
+description: Shows the diagnostics and quick fixes of a11y_lints.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
